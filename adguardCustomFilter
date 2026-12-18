@@ -63,37 +63,40 @@ reddit.com##[data-testid="post-container"]
 !Adguard plus Ultimate Blocker both supported rules end
 
 !! --- Google Maps (website): hide photos, ratings and reviews ---
-!! Applies only to google.<any TLD>/maps pages, not to Google Search.
+!! Standard syntax (AdGuard, uBlock Origin, Sieve): :matches-path(/^\/maps/) limits each rule to google.com/maps pages,
+!! so Google Search is not affected.
 !! Big header photo and "See photos" button on a place
-[$path=/maps]google.*##.aGzt2e
-[$path=/maps]google.*##button[jsaction*="heroHeaderImage"]
+google.com,google.co.in##:matches-path(/^\/maps/) .aGzt2e
+google.com,google.co.in##:matches-path(/^\/maps/) button[jsaction*="heroHeaderImage"]
 !! Star rating + review count under the place name
-[$path=/maps]google.*##div.F7nice
-[$path=/maps]google.*##div[jslog^="76333"]
+google.com,google.co.in##:matches-path(/^\/maps/) div.F7nice
+google.com,google.co.in##:matches-path(/^\/maps/) div[jslog^="76333"]
 !! "Reviews" tab
-[$path=/maps]google.*##button[role="tab"][aria-label^="Reviews"]
-!! "Photos" section (header, gallery, Add photos button)
-[$path=/maps]google.*#?#div.zSdcRe:has(+ div.h2Jmld)
-[$path=/maps]google.*##div.h2Jmld
-[$path=/maps]google.*#?#div.Hk4XGb:has(button[aria-label^="Add photos"])
+google.com,google.co.in##:matches-path(/^\/maps/) button[role="tab"][aria-label^="Reviews"]
+!! "Photos" section on a place (header, gallery, Add photos button)
+google.com,google.co.in##:matches-path(/^\/maps/) div.zSdcRe:has(+ div.h2Jmld)
+google.com,google.co.in##:matches-path(/^\/maps/) div.h2Jmld
+google.com,google.co.in##:matches-path(/^\/maps/) div.Hk4XGb:has(button[aria-label^="Add photos"])
 !! "Review summary" section (header, star bars, Write a review)
-[$path=/maps]google.*#?#div.zSdcRe:has(+ div.vyucnb)
-[$path=/maps]google.*##div[jslog^="25990"]
-[$path=/maps]google.*#?#div.Hk4XGb:has(button[aria-label="Write a review"])
+google.com,google.co.in##:matches-path(/^\/maps/) div.zSdcRe:has(+ div.vyucnb)
+google.com,google.co.in##:matches-path(/^\/maps/) div[jslog^="25990"]
+google.com,google.co.in##:matches-path(/^\/maps/) div.Hk4XGb:has(button[aria-label="Write a review"])
 !! "Reviews" section (header with Sort, each review, More reviews)
-[$path=/maps]google.*#?#div.Pf6ghf:has(button[aria-label="Sort reviews"])
-[$path=/maps]google.*##div.jftiEf
-[$path=/maps]google.*##div[jslog^="21866"]
-[$path=/maps]google.*#?#div.Hk4XGb:has(button[aria-label^="More reviews"])
+google.com,google.co.in##:matches-path(/^\/maps/) div.Pf6ghf:has(button[aria-label="Sort reviews"])
+google.com,google.co.in##:matches-path(/^\/maps/) div.jftiEf
+google.com,google.co.in##:matches-path(/^\/maps/) div[jslog^="21866"]
+google.com,google.co.in##:matches-path(/^\/maps/) div.Hk4XGb:has(button[aria-label^="More reviews"])
 !! Review keyword chips ("pleasant staff, mentioned in 185 reviews")
-[$path=/maps]google.*##div[role="radiogroup"][aria-label="Refine reviews"]
+google.com,google.co.in##:matches-path(/^\/maps/) div[role="radiogroup"][aria-label="Refine reviews"]
 !! "From the owner" promo posts
-[$path=/maps]google.*##div.S3NLN
-[$path=/maps]google.*#?#div:has(> div[jsaction*="local-post"])
+google.com,google.co.in##:matches-path(/^\/maps/) div.S3NLN
 !! Search results list: star ratings and thumbnail photos
-[$path=/maps]google.*##span.ZkP5Je
-[$path=/maps]google.*##div[role="feed"] div[role="article"] div.SpFAAb
-[$path=/maps]google.*##div[role="feed"] div[role="article"] img
+google.com,google.co.in##:matches-path(/^\/maps/) span.ZkP5Je
+google.com,google.co.in##:matches-path(/^\/maps/) div[role="feed"] div[role="article"] div.SpFAAb
+google.com,google.co.in##:matches-path(/^\/maps/) div[role="feed"] div[role="article"] img
+!! Photo gallery (All / Latest / Menu tiles and photo grid) and the big photo viewer
+google.com,google.co.in##:matches-path(/^\/maps/) div[role="main"][aria-label^="Photos of"]
+google.com,google.co.in##:matches-path(/^\/maps/) div[aria-label="Photo"] > canvas
 !! Optional: "Directory" section (shops inside a place, with their photos)
-![$path=/maps]google.*##div[jslog^="109673"]
+!google.com,google.co.in##:matches-path(/^\/maps/) div[jslog^="109673"]
 !! --- End Google Maps ---
