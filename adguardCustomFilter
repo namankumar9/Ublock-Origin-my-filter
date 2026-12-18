@@ -61,3 +61,39 @@ reddit.com##[data-testid="post-container"]
 *p=*keyword1*$document
 *q=*keyword1*$document
 !Adguard plus Ultimate Blocker both supported rules end
+
+!! --- Google Maps (website): hide photos, ratings and reviews ---
+!! Applies only to google.<any TLD>/maps pages, not to Google Search.
+!! Big header photo and "See photos" button on a place
+[$path=/maps]google.*##.aGzt2e
+[$path=/maps]google.*##button[jsaction*="heroHeaderImage"]
+!! Star rating + review count under the place name
+[$path=/maps]google.*##div.F7nice
+[$path=/maps]google.*##div[jslog^="76333"]
+!! "Reviews" tab
+[$path=/maps]google.*##button[role="tab"][aria-label^="Reviews"]
+!! "Photos" section (header, gallery, Add photos button)
+[$path=/maps]google.*#?#div.zSdcRe:has(+ div.h2Jmld)
+[$path=/maps]google.*##div.h2Jmld
+[$path=/maps]google.*#?#div.Hk4XGb:has(button[aria-label^="Add photos"])
+!! "Review summary" section (header, star bars, Write a review)
+[$path=/maps]google.*#?#div.zSdcRe:has(+ div.vyucnb)
+[$path=/maps]google.*##div[jslog^="25990"]
+[$path=/maps]google.*#?#div.Hk4XGb:has(button[aria-label="Write a review"])
+!! "Reviews" section (header with Sort, each review, More reviews)
+[$path=/maps]google.*#?#div.Pf6ghf:has(button[aria-label="Sort reviews"])
+[$path=/maps]google.*##div.jftiEf
+[$path=/maps]google.*##div[jslog^="21866"]
+[$path=/maps]google.*#?#div.Hk4XGb:has(button[aria-label^="More reviews"])
+!! Review keyword chips ("pleasant staff, mentioned in 185 reviews")
+[$path=/maps]google.*##div[role="radiogroup"][aria-label="Refine reviews"]
+!! "From the owner" promo posts
+[$path=/maps]google.*##div.S3NLN
+[$path=/maps]google.*#?#div:has(> div[jsaction*="local-post"])
+!! Search results list: star ratings and thumbnail photos
+[$path=/maps]google.*##span.ZkP5Je
+[$path=/maps]google.*##div[role="feed"] div[role="article"] div.SpFAAb
+[$path=/maps]google.*##div[role="feed"] div[role="article"] img
+!! Optional: "Directory" section (shops inside a place, with their photos)
+![$path=/maps]google.*##div[jslog^="109673"]
+!! --- End Google Maps ---
