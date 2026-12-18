@@ -97,20 +97,6 @@ google.com,google.co.in##:matches-path(/^\/maps/) div[role="feed"] div[role="art
 !! Photo gallery (All / Latest / Menu tiles and photo grid) and the big photo viewer
 google.com,google.co.in##:matches-path(/^\/maps/) div[role="main"][aria-label^="Photos of"]
 google.com,google.co.in##:matches-path(/^\/maps/) div[aria-label="Photo"] > canvas
-!! "Updates by visitors" (visitor photos and posts)
-google.com,google.co.in##:matches-path(/^\/maps/) div.zSdcRe:has(+ div.ExyAtb)
-google.com,google.co.in##:matches-path(/^\/maps/) div.ExyAtb
-!! "Photos & videos" tiles (All / Latest / Videos / Street View)
-google.com,google.co.in##:matches-path(/^\/maps/) div[jslog^="85675"]
-!! Review quotes under the place details
-google.com,google.co.in##:matches-path(/^\/maps/) div[jslog^="25767"]
-!! "People also search for" (other places, with photos)
-google.com,google.co.in##:matches-path(/^\/maps/) div.zSdcRe:has(+ div[jslog^="74280"])
-google.com,google.co.in##:matches-path(/^\/maps/) div[jslog^="74280"]
-!! Restaurant "Menu" tab (menu photos and dish highlights)
-google.com,google.co.in##:matches-path(/^\/maps/) button[role="tab"][aria-label^="Menu"]
-!! Catch-all: any other photo in the side panel
-google.com,google.co.in##:matches-path(/^\/maps/) div[role="main"] img
 !! Optional: "Directory" section (shops inside a place, with their photos)
 !google.com,google.co.in##:matches-path(/^\/maps/) div[jslog^="109673"]
 !! --- End Google Maps ---
